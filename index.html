@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <title>Você decide o futuro da I.A.</title>
+</head>
+
+<body>
+
+    <main class="caixaPrincipal">
+
+        <!-- =========================
+             ABERTURA
+        ========================== -->
+
+        <section id="abertura" class="abertura">
+
+            <div class="iconeIA">✦</div>
+
+            <h1>O FUTURO COMEÇA AGORA</h1>
+
+            <p>
+                Você está prestes a tomar decisões que podem
+                mudar a forma como a Inteligência Artificial
+                fará parte do seu futuro.
+            </p>
+
+            <span class="sistema">
+                SISTEMA INICIALIZANDO...
+            </span>
+
+        </section>
+
+
+        <!-- =========================
+             JOGO
+        ========================== -->
+
+        <section id="jogo" class="jogo">
+
+            <div class="cabecalhoJogo">
+
+                <h1>Você decide o futuro da I.A.</h1>
+
+                <p class="instrucao">
+                    Suas escolhas irão construir sua visão sobre
+                    o futuro da Inteligência Artificial.
+                </p>
+
+            </div>
+
+
+            <!-- PROGRESSO -->
+
+            <div class="informacoesProgresso">
+
+                <span id="contador">
+                    Pergunta 1 de 5
+                </span>
+
+                <span id="porcentagem">
+                    0%
+                </span>
+
+            </div>
+
+            <div class="barraProgresso">
+
+                <div id="progresso"></div>
+
+            </div>
+
+
+            <!-- PERGUNTA -->
+
+            <div id="areaPergunta">
+
+                <h2 class="caixaPerguntas"></h2>
+
+                <div class="caixaAlternativas"></div>
+
+            </div>
+
+
+            <!-- RESPOSTA PERSONALIZADA -->
+
+            <div id="campoResposta" class="campoResposta">
+
+                <label for="respostaTexto">
+                    Qual é a sua opinião?
+                </label>
+
+                <textarea
+                    id="respostaTexto"
+                    placeholder="Escreva sua própria resposta..."
+                    rows="5"
+                ></textarea>
+
+                <button id="botaoEnviar">
+                    Registrar minha resposta →
+                </button>
+
+            </div>
+
+
+            <!-- RESULTADO -->
+
+            <div class="caixaResultado">
+
+                <div class="iconeResultado">
+                    ✦
+                </div>
+
+                <span class="resultadoPequeno">
+                    MISSÃO CONCLUÍDA
+                </span>
+
+                <h2 class="tituloResultado">
+                    Sua visão sobre o futuro
+                </h2>
+
+                <h3 id="perfilResultado">
+                    O Equilibrado
+                </h3>
+
+                <p class="textoResultado"></p>
+
+                <div class="resumoEscolhas">
+
+                    <div class="estatistica">
+                        <strong id="totalRespostas">5</strong>
+                        <span>decisões</span>
+                    </div>
+
+                    <div class="estatistica">
+                        <strong id="favoraveisIA">0</strong>
+                        <span>favoráveis à IA</span>
+                    </div>
+
+                    <div class="estatistica">
+                        <strong id="cautelosas">0</strong>
+                        <span>cautelosas</span>
+                    </div>
+
+                </div>
+
+                <div class="visaoUsuario">
+
+                    <h4>SUA OPINIÃO</h4>
+
+                    <p id="respostaUsuarioFinal">
+                        Você não escreveu uma resposta personalizada.
+                    </p>
+
+                </div>
+
+                <button id="botaoReiniciar">
+                    ↻ Refazer missão
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

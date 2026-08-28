@@ -1,0 +1,908 @@
+:root {
+    --preto: #050505;
+    --preto2: #0d0d0d;
+
+    --roxo: #7b2cff;
+    --roxoClaro: #a855f7;
+    --roxoNeon: #c084fc;
+
+    --texto: #f3e8ff;
+    --cinza: #b9a9c9;
+
+    --verde: #8affc1;
+}
+
+
+/* =========================
+   CONFIGURAÇÃO GERAL
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #22083d 0%,
+            #0b0012 50%,
+            #000000 100%
+        );
+
+    color: var(--texto);
+}
+
+
+/* =========================
+   CAIXA PRINCIPAL
+========================= */
+
+.caixaPrincipal {
+    width: 100%;
+    max-width: 850px;
+
+    padding: 40px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #080808,
+            #14091e
+        );
+
+    border: 1px solid var(--roxo);
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow:
+        0 0 30px rgba(123, 44, 255, 0.4),
+        0 0 80px rgba(123, 44, 255, 0.15);
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   ABERTURA
+========================= */
+
+.abertura {
+    min-height: 380px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+
+.abertura.sumir {
+    opacity: 0;
+
+    transform: translateY(-40px);
+
+    pointer-events: none;
+}
+
+
+.abertura h1 {
+    margin: 25px 0;
+
+    color: var(--roxoNeon);
+
+    font-size: 36px;
+
+    text-shadow:
+        0 0 10px var(--roxoClaro),
+        0 0 30px var(--roxo);
+}
+
+
+.abertura p {
+    max-width: 650px;
+
+    color: var(--texto);
+
+    font-size: 19px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   TEXTO DO SISTEMA
+========================= */
+
+.sistema {
+    margin-top: 30px;
+
+    color: var(--roxoClaro);
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    animation:
+        piscar 1.2s infinite;
+}
+
+
+@keyframes piscar {
+
+    0%,
+    100% {
+        opacity: 0.35;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================
+   ÍCONE IA
+========================= */
+
+.iconeIA {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--roxo),
+            var(--roxoClaro)
+        );
+
+    color: white;
+
+    font-size: 38px;
+
+    box-shadow:
+        0 0 20px var(--roxoClaro),
+        0 0 50px rgba(123, 44, 255, 0.7);
+
+    animation: pulsar 2s infinite;
+}
+
+
+@keyframes pulsar {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================
+   JOGO
+========================= */
+
+.jogo {
+    display: none;
+
+    opacity: 0;
+}
+
+
+.jogo.aparecer {
+    display: block;
+
+    animation:
+        aparecerJogo 0.8s ease forwards;
+}
+
+
+@keyframes aparecerJogo {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.jogo h1 {
+    margin-top: 0;
+
+    color: var(--roxoNeon);
+
+    font-size: 30px;
+
+    text-shadow:
+        0 0 10px rgba(168, 85, 247, 0.6);
+}
+
+
+.instrucao {
+    color: var(--cinza);
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   INFORMAÇÕES PROGRESSO
+========================= */
+
+.informacoesProgresso {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 8px;
+
+    color: var(--cinza);
+
+    font-size: 13px;
+}
+
+
+#porcentagem {
+    color: var(--roxoNeon);
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   BARRA DE PROGRESSO
+========================= */
+
+.barraProgresso {
+    width: 100%;
+
+    height: 6px;
+
+    margin-bottom: 35px;
+
+    background-color: #24152f;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+
+#progresso {
+    width: 0%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--roxo),
+            var(--roxoClaro),
+            var(--roxoNeon)
+        );
+
+    box-shadow:
+        0 0 15px var(--roxoClaro);
+
+    transition:
+        width 0.5s ease;
+}
+
+
+/* =========================
+   ÁREA DA PERGUNTA
+========================= */
+
+#areaPergunta {
+    animation: aparecerPergunta 0.5s ease;
+}
+
+
+@keyframes aparecerPergunta {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+
+}
+
+
+.caixaPerguntas {
+    margin-bottom: 30px;
+
+    color: var(--texto);
+
+    font-size: 21px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   ALTERNATIVAS
+========================= */
+
+.caixaAlternativas {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+
+.caixaAlternativas button {
+    width: 100%;
+
+    padding: 17px;
+
+    background-color: var(--preto2);
+
+    color: var(--texto);
+
+    border: 1px solid var(--roxo);
+
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+
+    cursor: pointer;
+
+    transition:
+        0.3s ease;
+}
+
+
+.caixaAlternativas button:hover {
+    background-color: #241035;
+
+    color: white;
+
+    border-color: var(--roxoNeon);
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 0 20px rgba(168, 85, 247, 0.5);
+}
+
+
+.caixaAlternativas button:active {
+    transform:
+        translateY(0);
+}
+
+
+/* =========================
+   ALTERNATIVA PERSONALIZADA
+========================= */
+
+.caixaAlternativas button:last-child {
+    border-style: dashed;
+
+    color: var(--roxoNeon);
+
+    background:
+        rgba(123, 44, 255, 0.05);
+}
+
+
+.caixaAlternativas button:last-child:hover {
+    background:
+        rgba(123, 44, 255, 0.15);
+}
+
+
+/* =========================
+   CAMPO DE RESPOSTA
+========================= */
+
+.campoResposta {
+    display: none;
+
+    margin-top: 20px;
+
+    text-align: left;
+}
+
+
+.campoResposta.mostrar {
+    display: block;
+
+    animation:
+        aparecerCampo 0.4s ease;
+}
+
+
+@keyframes aparecerCampo {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+
+.campoResposta label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--roxoNeon);
+
+    font-weight: bold;
+}
+
+
+#respostaTexto {
+    width: 100%;
+
+    padding: 15px;
+
+    resize: vertical;
+
+    background-color: var(--preto2);
+
+    color: var(--texto);
+
+    border: 1px solid var(--roxo);
+
+    border-radius: 12px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+
+    outline: none;
+
+    transition:
+        0.3s ease;
+}
+
+
+#respostaTexto:focus {
+    border-color: var(--roxoNeon);
+
+    box-shadow:
+        0 0 15px rgba(168, 85, 247, 0.35);
+}
+
+
+#respostaTexto::placeholder {
+    color: #796b86;
+}
+
+
+#botaoEnviar {
+    margin-top: 12px;
+
+    padding: 14px 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--roxo),
+            var(--roxoClaro)
+        );
+
+    color: white;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        0.3s ease;
+
+    box-shadow:
+        0 0 15px rgba(123, 44, 255, 0.4);
+}
+
+
+#botaoEnviar:hover {
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 0 25px rgba(168, 85, 247, 0.7);
+}
+
+
+/* =========================
+   RESULTADO
+========================= */
+
+.caixaResultado {
+    display: none;
+
+    margin-top: 20px;
+
+    padding: 10px 0;
+
+    animation:
+        resultadoEntrando 0.8s ease;
+}
+
+
+@keyframes resultadoEntrando {
+
+    from {
+        opacity: 0;
+
+        transform:
+            scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            scale(1);
+    }
+
+}
+
+
+.iconeResultado {
+    width: 65px;
+    height: 65px;
+
+    margin:
+        0 auto 20px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--roxo),
+            var(--roxoClaro)
+        );
+
+    font-size: 30px;
+
+    box-shadow:
+        0 0 25px var(--roxoClaro);
+}
+
+
+.resultadoPequeno {
+    color: var(--roxoClaro);
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+}
+
+
+.tituloResultado {
+    margin:
+        15px 0 10px;
+
+    color: var(--texto);
+
+    font-size: 25px;
+}
+
+
+#perfilResultado {
+    margin:
+        10px 0 20px;
+
+    color: var(--roxoNeon);
+
+    font-size: 32px;
+
+    text-shadow:
+        0 0 15px rgba(192, 132, 252, 0.5);
+}
+
+
+.textoResultado {
+    max-width: 650px;
+
+    margin:
+        0 auto 30px;
+
+    color: var(--cinza);
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+    font-weight: normal;
+}
+
+
+/* =========================
+   RESUMO DAS ESCOLHAS
+========================= */
+
+.resumoEscolhas {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin:
+        30px 0;
+}
+
+
+.estatistica {
+    padding: 18px 10px;
+
+    background:
+        rgba(123, 44, 255, 0.08);
+
+    border:
+        1px solid #38204e;
+
+    border-radius: 12px;
+}
+
+
+.estatistica strong {
+    display: block;
+
+    color: var(--roxoNeon);
+
+    font-size: 25px;
+
+    margin-bottom: 5px;
+}
+
+
+.estatistica span {
+    color: var(--cinza);
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   OPINIÃO DO USUÁRIO
+========================= */
+
+.visaoUsuario {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background:
+        rgba(0, 0, 0, 0.25);
+
+    border-left:
+        3px solid var(--roxo);
+
+    border-radius: 8px;
+
+    text-align: left;
+}
+
+
+.visaoUsuario h4 {
+    margin:
+        0 0 10px;
+
+    color: var(--roxoNeon);
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+
+.visaoUsuario p {
+    margin: 0;
+
+    color: var(--cinza);
+
+    line-height: 1.6;
+
+    font-size: 15px;
+}
+
+
+/* =========================
+   BOTÃO REINICIAR
+========================= */
+
+#botaoReiniciar {
+    margin-top: 30px;
+
+    padding: 14px 28px;
+
+    background: transparent;
+
+    color: var(--roxoNeon);
+
+    border:
+        1px solid var(--roxo);
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition:
+        0.3s ease;
+}
+
+
+#botaoReiniciar:hover {
+    background:
+        rgba(123, 44, 255, 0.15);
+
+    border-color:
+        var(--roxoNeon);
+
+    box-shadow:
+        0 0 20px rgba(123, 44, 255, 0.35);
+}
+
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+
+    .caixaPrincipal {
+        padding:
+            25px 18px;
+    }
+
+
+    .abertura {
+        min-height: 320px;
+    }
+
+
+    .abertura h1 {
+        font-size: 27px;
+    }
+
+
+    .abertura p {
+        font-size: 17px;
+    }
+
+
+    .iconeIA {
+        width: 60px;
+        height: 60px;
+
+        font-size: 28px;
+    }
+
+
+    .jogo h1 {
+        font-size: 25px;
+    }
+
+
+    .caixaPerguntas {
+        font-size: 18px;
+    }
+
+
+    .caixaAlternativas button {
+        padding: 14px;
+
+        font-size: 15px;
+    }
+
+
+    .resumoEscolhas {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    #perfilResultado {
+        font-size: 27px;
+    }
+
+}
